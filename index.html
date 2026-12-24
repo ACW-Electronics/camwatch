@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamWatch: alerts from the security cameras you already have</title>
+<meta name="description" content="CamWatch is software that watches your existing home security cameras and alerts your phone when someone climbs the fence, enters the yard or stops at a door.">
+<meta property="og:title" content="CamWatch">
+<meta property="og:description" content="Your cameras record. CamWatch watches.">
+<meta property="og:image" content="https://acw-electronics.github.io/camwatch/media/share.jpg">
+<meta name="theme-color" content="#0c1a26">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28">CamWatch</a>
+  <nav aria-label="Main">
+    <a href="#demo">Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="pitch">
+    <h1>Your cameras record. CamWatch watches.</h1>
+    <p>CamWatch is software for the security cameras you already own. When someone climbs the fence or stops at a door at night, your phone gets an alert.</p>
+    <p class="actions"><a class="btn" href="#demo">See it on video</a><a class="link" href="#pricing">How pricing works</a></p>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="scene" role="img" aria-label="3D model of a house at night with two security cameras. A person moves around it and CamWatch reacts."></canvas>
+    <div class="inset" id="inset"><canvas id="boxes" aria-hidden="true"></canvas><span id="camname">Side yard</span></div>
+    <div class="toast" id="toast" role="status"></div>
+    <p class="nogl" hidden>This browser can't show the 3D model. The video demo below still works.</p>
+  </div>
+  <div class="tries" role="group" aria-label="Choose what happens">
+    <button data-s="climb" aria-pressed="true">Climbs the fence</button>
+    <button data-s="door" aria-pressed="false">Stops at the door</button>
+    <button data-s="family" aria-pressed="false">Family comes home</button>
+    <button data-s="pass" aria-pressed="false">Walks past</button>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <h2>Same footage, with someone paying attention</h2>
+  <p class="lead">Turn CamWatch off to see what your recorder shows today. Turn it back on to see what gets noticed.</p>
+  <div class="player">
+    <div class="screen">
+      <video id="video" muted loop playsinline preload="metadata" aria-label="Demo security footage"></video>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <button class="play" id="play" aria-label="Pause video">Pause</button>
+    </div>
+    <div class="side">
+      <label class="switch"><input type="checkbox" id="on" role="switch" checked><i></i><span>CamWatch</span></label>
+      <div class="clips" role="group" aria-label="Choose a clip">
+        <button data-c="livingroom" aria-pressed="true"><img src="media/livingroom.jpg" alt="" width="96" height="54">Living room</button>
+        <button data-c="sidedoor" aria-pressed="false"><img src="media/sidedoor.jpg" alt="" width="96" height="54">Side door</button>
+        <button data-c="driveway" aria-pressed="false"><img src="media/driveway.jpg" alt="" width="96" height="54">Parked car</button>
+        <button data-c="porch" aria-pressed="false"><img src="media/porch.jpg" alt="" width="96" height="54">Porch</button>
+      </div>
+      <div class="log"><h3>Alerts</h3><ol id="log"></ol><p id="logoff" hidden>CamWatch is off. The camera keeps recording and nobody is told.</p></div>
+    </div>
+  </div>
+  <p class="fine">These are security camera views with actors, not real crimes or customer homes. The outlines and alert times are CamWatch's real output, run with night alerts switched on. Dashed lines are areas we marked.</p>
+</section>
+
+<section class="how" id="how">
+  <h2>Set up in three steps</h2>
+  <ol>
+    <li><h3>We connect your cameras</h3><p>CamWatch reads the video from your recorder over your home network. Your cameras and wiring stay as they are.</p></li>
+    <li><h3>You mark what matters</h3><p>Outline the fence, doors and yard on the camera picture in the app. Mark the public sidewalk so it gets ignored.</p></li>
+    <li><h3>Your phone tells you</h3><p>Each alert says what happened and on which camera. Open it for the photo, then check the live view.</p></li>
+  </ol>
+</section>
+
+<section class="looks">
+  <h2>What sets off an alert</h2>
+  <dl>
+    <div><dt>Climbing</dt><dd>Feet on a fence or wall you outlined.</dd><dd class="when">Day and night</dd></div>
+    <div><dt>At a door or window</dt><dd>Someone stops there for a second. Walking by doesn't count.</dd><dd class="when">Night hours</dd></div>
+    <div><dt>In a restricted zone</dt><dd>Someone steps into an area you closed off, such as the back yard.</dd><dd class="when">Night hours</dd></div>
+    <div><dt>Person here</dt><dd>Anyone stays in view for more than a moment.</dd><dd class="when">Night hours</dd></div>
+    <div><dt>Loitering</dt><dd>The same person hangs around for 30 seconds.</dd><dd class="when">Night hours</dd></div>
+  </dl>
+  <p>You choose the night hours. You can also add family members, with their permission, so they stop setting off most alerts when the camera gets a clear look at their face.</p>
+</section>
+
+<section class="private">
+  <h2>The watching happens inside your house</h2>
+  <p>CamWatch runs on a small computer next to your recorder. Your video isn't uploaded to us, and camera passwords stay on that computer. Faces you add are kept as numbers, never as photos.</p>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Pay once for setup, then monthly</h2>
+  <div class="bill">
+    <div class="row"><h3>Setup</h3><p>We connect your cameras, mark your fences and doors with you, and test the alerts.</p><b>One-time fee</b></div>
+    <div class="row"><h3>CamWatch software</h3><p>Detection on your cameras, the iPhone app, alerts and updates.</p><b>Monthly subscription</b></div>
+    <div class="row opt"><h3>Warning speakers <em>In development</em></h3><p>Outdoor speakers that play a warning when an alert goes off. We install them for you.</p><b>Optional, extra fee</b></div>
+  </div>
+  <p>Price depends on how many cameras you have and how your home is wired.</p>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions</h2>
+  <details><summary>Will it work with my cameras?</summary><p>It's built for Dahua recorders and also takes network cameras that offer a standard video address, called RTSP. Many wired systems do. Cameras that only work through their maker's app, such as Ring, aren't supported yet.</p></details>
+  <details><summary>Does it replace my alarm system?</summary><p>No. CamWatch adds attention to your cameras. It doesn't call the police, so keep your alarm and call emergency services if someone is in danger.</p></details>
+  <details><summary>Can it miss someone or get it wrong?</summary><p>Yes. Someone far away, hidden or in very poor light can be missed, and harmless visits at night can set off an alert. That's why every alert comes with a photo and a live view to check.</p></details>
+  <details><summary>Which phones does it work on?</summary><p>The app is for iPhone.</p></details>
+  <details><summary>What happens if the power or internet goes out?</summary><p>If the computer or cameras lose power, CamWatch stops until they're back. Without internet, alerts can't reach you away from home.</p></details>
+</section>
+
+<!-- Contact: replace this paragraph with <a class="btn" href="mailto:...">Ask about your home</a> once there is an address. -->
+<section class="end" id="start">
+  <h2>Put your cameras to work</h2>
+  <p>Home installs are opening soon.</p>
+</section>
+</main>
+
+<footer><span>CamWatch</span><span>Living room clip: <a href="https://mixkit.co">Mixkit</a>. Other clips: <a href="https://mevadata.org">MEVA dataset</a> by Kitware Inc. and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed and resized. 3D by <a href="https://threejs.org">three.js</a>.</span></footer>
+<script type="module" src="demo.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
