@@ -151,13 +151,12 @@ function pose(mode, p, k) {                        // p: step phase in radians, 
 
 // ---------- what happens: [seconds, mode, end x, y, z, facing]
 const EAST = Math.PI / 2, NORTH = Math.PI;         // toward +x; toward the house from the street
-const toDoor = [[1.6, 'walk', 1, 0, 9.4], [3.6, 'walk', 1, 0, 3.75], [5, 'reach', 1, 0, 3.75, NORTH]];
 const STORIES = {
   climb: { cam: side, start: [-6.2, 0, 9.4], steps: [[4.6, 'walk', -6.2, 0, 1.35], [2, 'climb', -6.2, 1.15, 1.25, NORTH],
     [0.6, 'over', -6.2, 1.85, 1, NORTH], [0.6, 'over', -6.2, 0, 0.3, NORTH], [1.4, 'walk', -4.65, 0, -1], [4.5, 'reach', -4.65, 0, -1, EAST]],
     alerts: [[5.7, 'Climbing', 'Side yard, 2:14 AM', 1, 7.8], [10.4, 'At a door or window', 'Side yard, 2:14 AM', 1]] },
-  door: { cam: front, start: [-1.6, 0, 9.4], steps: toDoor, alerts: [[6.3, 'At a door or window', 'Front door, 1:38 AM', 1]] },
-  family: { cam: front, start: [-1.6, 0, 9.4], steps: toDoor, who: 'Sam', alerts: [[5.2, 'No alert', 'Sam is someone you added', 0]] },
+  door: { cam: front, start: [-1.6, 0, 9.4], steps: [[1.6, 'walk', 1, 0, 9.4], [3.6, 'walk', 1, 0, 3.75], [5, 'reach', 1, 0, 3.75, NORTH]],
+    alerts: [[6.3, 'At a door or window', 'Front door, 1:38 AM', 1]] },
   pass: { cam: front, start: [-9.8, 0, 9.6], steps: [[11, 'walk', 9.8, 0, 9.6]], alerts: [[5.2, 'No alert', 'The sidewalk is set to be ignored', 0]] },
 };
 const ORDER = Object.keys(STORIES);
@@ -202,7 +201,7 @@ function outline(alarm) {
   for (const [a, b] of LINES) { const p = at(a), q = at(b); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); }
   g.stroke();
   g.lineWidth = 2 * px; g.strokeStyle = color; g.strokeRect(x1, y1, x2 - x1, y2 - y1);
-  const text = alarm ? alarm[1] : story.who ?? 'Person';
+  const text = alarm ? alarm[1] : 'Person';
   g.font = `700 ${12 * px}px "Schibsted Grotesk", sans-serif`;
   const w = g.measureText(text).width + 8 * px, lx = Math.min(Math.max(x1, 0), W - w), ly = Math.max(y1, 16 * px);
   g.fillStyle = color; g.fillRect(lx, ly - 16 * px, w, 16 * px);
