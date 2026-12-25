@@ -75,5 +75,5 @@ new IntersectionObserver(([e]) => {
   started ? video.play().catch(() => {}) : video.pause();
 }, { threshold: 0.3 }).observe(video);
 showState();
-load('livingroom').catch(console.error);
+load('forcing').catch(console.error);
 draw();

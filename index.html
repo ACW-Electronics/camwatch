@@ -55,15 +55,15 @@
     <div class="side">
       <label class="switch"><input type="checkbox" id="on" role="switch" checked><i></i><span>CamWatch</span></label>
       <div class="clips" role="group" aria-label="Choose a clip">
-        <button data-c="livingroom" aria-pressed="true"><img src="media/livingroom.jpg" alt="" width="96" height="54">Living room</button>
-        <button data-c="sidedoor" aria-pressed="false"><img src="media/sidedoor.jpg" alt="" width="96" height="54">Side door</button>
-        <button data-c="driveway" aria-pressed="false"><img src="media/driveway.jpg" alt="" width="96" height="54">Parked car</button>
-        <button data-c="porch" aria-pressed="false"><img src="media/porch.jpg" alt="" width="96" height="54">Porch</button>
+        <button data-c="forcing" aria-pressed="true"><img src="media/forcing.jpg" alt="" width="96" height="54">Forcing the door</button>
+        <button data-c="glass" aria-pressed="false"><img src="media/glass.jpg" alt="" width="96" height="54">Breaking the glass</button>
+        <button data-c="sidewall" aria-pressed="false"><img src="media/sidewall.jpg" alt="" width="96" height="54">Along the side wall</button>
+        <button data-c="patio" aria-pressed="false"><img src="media/patio.jpg" alt="" width="96" height="54">Across the patio</button>
       </div>
       <div class="log"><h3>Alerts</h3><ol id="log"></ol><p id="logoff" hidden>CamWatch is off. The camera keeps recording and nobody is told.</p></div>
     </div>
   </div>
-  <p class="fine">These are security camera views with actors, not real crimes or customer homes. The outlines and alert times are CamWatch's real output, run with night alerts switched on. Dashed lines are areas we marked.</p>
+  <p class="fine">These are real home break-ins with the dates blurred. The first three clips are one 2021 case, released by the Los Angeles Police Department. The patio clip is from another home, zoomed in and brightened. CamWatch wasn't running at either home. We ran it on the recordings afterwards, with night alerts switched on, and the outlines and alert times are its real output. It loses sight of people at times. Dashed lines are areas we marked.</p>
 </section>
 
 <section class="how" id="how">
@@ -118,8 +118,8 @@
 </section>
 </main>
 
-<footer><span>CamWatch</span><span>Living room clip: <a href="https://mixkit.co">Mixkit</a>. Other clips: <a href="https://mevadata.org">MEVA dataset</a> by Kitware Inc. and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, trimmed and resized. 3D by <a href="https://threejs.org">three.js</a>.</span></footer>
-<script type="module" src="demo.js"></script>
-<script type="module" src="scene.js"></script>
+<footer><span>CamWatch</span><span>Door, glass and side wall video: <a href="https://commons.wikimedia.org/wiki/File:Encino_Home_Invasion_Robbery_NR21315dm.webm">Los Angeles Police Department</a>, trimmed, resized and blurred. The department does not endorse CamWatch. 3D by <a href="https://threejs.org">three.js</a>.</span></footer>
+<script type="module" src="demo.js?2"></script>
+<script type="module" src="scene.js?2"></script>
 </body>
 </html>
